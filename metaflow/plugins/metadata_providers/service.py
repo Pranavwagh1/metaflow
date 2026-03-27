@@ -517,7 +517,7 @@ class ServiceMetadataProvider(MetadataProvider):
                     raise MetaflowInternalError("Unexpected HTTP method %s" % (method,))
             except MetaflowInternalError:
                 raise
-            except:  # noqa E722
+            except requests.exceptions.RequestException:
                 if monitor:
                     with monitor.count("metaflow.service_metadata.failed_request"):
                         if i == SERVICE_RETRY_COUNT - 1:
